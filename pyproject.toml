@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "browser-use-proxyhat"
+version = "0.1.0"
+description = "ProxyHat residential proxies for browser-use AI agents — sticky sessions, geo-targeting, rotation."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "ProxyHat", email = "support@proxyhat.com" }]
+keywords = [
+    "browser-use",
+    "proxy",
+    "residential-proxy",
+    "proxyhat",
+    "ai-agent",
+    "browser-automation",
+    "playwright",
+    "sticky-session",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: Proxy Servers",
+]
+dependencies = ["proxyhat>=0.2.0"]
+
+[project.urls]
+Homepage = "https://proxyhat.com"
+Documentation = "https://docs.proxyhat.com"
+Repository = "https://github.com/ProxyHatCom/browser-use-proxyhat"
+
+[project.optional-dependencies]
+# browser-use is a peer/optional dependency: install it (and Playwright) yourself
+# to build real sessions. proxyhat_proxy() works without it.
+browser-use = ["browser-use>=0.1"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/browser_use_proxyhat"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
