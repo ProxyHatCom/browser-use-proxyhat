@@ -1,7 +1,8 @@
 """Build a browser-use proxy from ProxyHat residential gateway credentials.
 
-browser-use accepts a Playwright-style proxy on its ``Browser`` / ``BrowserSession``
-/ ``BrowserProfile`` via the ``proxy=`` parameter — a ``ProxySettings`` mapping with
+browser-use 0.x accepts a Playwright-style proxy on its ``BrowserSession`` /
+``BrowserProfile`` via the ``proxy=`` parameter (browser-use 1.x removed those classes
+and has no local-browser proxy option yet, so this package supports ``browser-use<1.0``). The mapping has
 ``server`` / ``username`` / ``password``. ``proxyhat_proxy`` returns exactly that
 mapping; ``proxyhat_browser_session`` wires it straight into a ``BrowserSession``.
 """
@@ -58,6 +59,11 @@ def proxyhat_proxy(
     Geo/quality targeting: ``country`` (ISO code or ``"any"``), ``region``,
     ``city``, ``filter`` (AI IP-quality tier).
     """
+    if city and not region:
+        raise ValueError(
+            "browser-use-proxyhat: `city` requires `region` (e.g. region='california', city='los_angeles'); "
+            "the gateway cannot resolve a city on its own."
+        )
     user, pw = resolve_credentials(
         api_key=api_key,
         username=username,

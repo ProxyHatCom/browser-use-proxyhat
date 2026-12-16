@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "browser-use-proxyhat"
-version = "0.1.1"
+version = "0.1.2"
 description = "ProxyHat residential proxies for browser-use AI agents — sticky sessions, geo-targeting, rotation."
 readme = "README.md"
 license = "MIT"
@@ -41,7 +41,7 @@ Repository = "https://github.com/ProxyHatCom/browser-use-proxyhat"
 [project.optional-dependencies]
 # browser-use is a peer/optional dependency: install it (and Playwright) yourself
 # to build real sessions. proxyhat_proxy() works without it.
-browser-use = ["browser-use>=0.1"]
+browser-use = ["browser-use>=0.1,<1.0"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]
