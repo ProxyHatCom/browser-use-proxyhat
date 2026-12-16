@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2
+## 0.2.0
 
 ### Fixed
 - Cap `browser-use` at `<1.0`: browser-use 1.x removed `BrowserSession`/`BrowserProfile`/`ProxySettings` and has no local-browser proxy option (`Browser()` only offers `cloud_proxy_country_code`), so 0.1.1 raised `ImportError` there. README documents this.

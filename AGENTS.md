@@ -4,7 +4,7 @@ Routes browser-use agents through ProxyHat residential proxies: `proxyhat_proxy(
 
 - Install: `pip install browser-use-proxyhat "browser-use<1.0"` (browser-use 1.x has no local proxy support yet — do not upgrade).
 - Env vars: `PROXYHAT_API_KEY` (auto-picks an active sub-user), `PROXYHAT_SUBUSER`, or `PROXYHAT_USERNAME` + `PROXYHAT_PASSWORD`.
-- Gateway: `gate.proxyhat.com`, HTTP `8080`, SOCKS5 `1080` (use `socks5h` for remote DNS). Targeting lives in the username (`-country-us-region-R-city-C-sid-<hex>-ttl-30m`).
+- Gateway: `gate.proxyhat.com`, HTTP `8080`, SOCKS5 `1080` (use socks5h:// where the client supports it (Chromium/Playwright/Puppeteer don't — use http://)). Targeting lives in the username (`-country-us-region-R-city-C-sid-<hex>-ttl-30m`).
 
 Traps:
 - `city` is only valid together with `region` (e.g. `region="california", city="los_angeles"`); the package raises `ValueError` otherwise.
