@@ -53,9 +53,28 @@ def resolve_credentials(
     return _resolve_sub_user(api_key, sub_user or _env("PROXYHAT_SUBUSER"))
 
 
+def _is_usable(u) -> bool:
+    """A sub-user the gateway will actually authenticate and serve.
+
+    Only ``lifecycle_status == "active"`` authenticates (a missing field is treated
+    as active for older SDK payloads); ``provisioning`` ones return 401 until
+    registered; suspended ones are refused. A traffic limit counts only when
+    ``is_traffic_limited`` is set — then ``traffic_limit == 0`` means *no traffic*,
+    never "unlimited".
+    """
+    if u.suspended_at or getattr(u, "provisioning", False):
+        return False
+    status = getattr(u, "lifecycle_status", None)
+    if status and status != "active":
+        return False
+    if getattr(u, "is_traffic_limited", False):
+        return u.used_traffic < u.traffic_limit
+    return True
+
+
 def _resolve_sub_user(api_key: str, want: str | None) -> tuple[str, str]:
     users = ProxyHat(api_key=api_key).sub_users.list()
-    usable = [u for u in users if not u.suspended_at and (u.traffic_limit == 0 or u.used_traffic < u.traffic_limit)]
+    usable = [u for u in users if _is_usable(u)]
     if want:
         chosen = next((u for u in users if u.uuid == want or u.name == want), None)
     else:
