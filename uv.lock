@@ -275,7 +275,7 @@ wheels = [
 
 [[package]]
 name = "browser-use-proxyhat"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "proxyhat" },
@@ -292,8 +292,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "browser-use", marker = "extra == 'browser-use'", specifier = ">=0.1" },
-    { name = "proxyhat", specifier = ">=0.2.0" },
+    { name = "browser-use", marker = "extra == 'browser-use'", specifier = ">=0.1,<1.0" },
+    { name = "proxyhat", specifier = ">=0.2.0,<0.3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
 ]
