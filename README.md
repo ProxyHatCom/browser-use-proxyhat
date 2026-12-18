@@ -13,7 +13,7 @@ Route [browser-use](https://github.com/browser-use/browser-use) AI agents throug
 
 ## Why
 
-Browser agents driving a real browser from a datacenter IP get flagged, CAPTCHA-walled, and blocked. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into any browser-use agent through its first-class `proxy=` option — one pinned residential IP for the whole session by default, so cookies and fingerprint stay consistent while the agent works. No fork, no boilerplate.
+Browser agents driving a real browser from a datacenter IP get flagged, CAPTCHA-walled, and blocked. This package plugs ProxyHat's residential IPs (50M+ across 150+ countries) into any browser-use agent through its first-class `proxy=` option — one pinned residential IP for the whole session by default, so cookies and fingerprint stay consistent while the agent works. No fork, no boilerplate.
 
 ## Install
 
