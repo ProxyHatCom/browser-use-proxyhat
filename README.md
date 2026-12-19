@@ -24,7 +24,7 @@ pip install browser-use-proxyhat
 `browser-use` is a peer dependency — bring your own version (and its Playwright browser). **Supported: `browser-use>=0.1,<1.0`** (tested on 0.13.x). `proxyhat_proxy()` (the proxy dict builder) works on its own; `proxyhat_browser_session()` needs browser-use installed:
 
 ```bash
-pip install browser-use-proxyhat browser-use
+pip install browser-use-proxyhat "browser-use<1.0"
 ```
 
 > [!WARNING]
